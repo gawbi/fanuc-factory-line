@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1920px; height: 1080px; }
+      video.clip { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: contain; }
+    </style>
+  </head>
+  <body>
+    <!-- 그림은 전부 film.py로 찍은 시뮬레이션 화면(assets/footage)이다. 편집 설계는 SPEC.md -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="97" data-width="1920" data-height="1080">
+      <video id="v01" class="clip" muted playsinline src="assets/footage/cnc-door_open.mp4" data-start="0" data-duration="4.6" data-media-start="1.3" data-playback-rate="1.4" data-track-index="0" style="z-index: 1"></video>
+      <video id="v02" class="clip" muted playsinline src="assets/footage/cnc-pick.mp4" data-start="4.6" data-duration="4" data-media-start="1.2" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v03" class="clip" muted playsinline src="assets/footage/fire-wide.mp4" data-start="8.6" data-duration="4.8" data-media-start="0" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v04" class="clip" muted playsinline src="assets/footage/cnc-load.mp4" data-start="13.4" data-duration="3" data-media-start="2.7" data-playback-rate="1.9" data-track-index="0" style="z-index: 1"></video>
+      <video id="v05" class="clip" muted playsinline src="assets/footage/cnc-clamp.mp4" data-start="16.4" data-duration="2.5" data-media-start="3.7" data-playback-rate="2.2" data-track-index="0" style="z-index: 1"></video>
+      <video id="v06" class="clip" muted playsinline src="assets/footage/cnc-door_close.mp4" data-start="18.9" data-duration="2.4" data-media-start="2.6" data-playback-rate="2.8" data-track-index="0" style="z-index: 1"></video>
+      <video id="v07" class="clip" muted playsinline src="assets/footage/cnc-button.mp4" data-start="21.3" data-duration="2.6" data-media-start="2.25" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v08" class="clip" muted playsinline src="assets/footage/cnc-cut.mp4" data-start="23.9" data-duration="3.5" data-media-start="1.9" data-playback-rate="2.5" data-track-index="0" style="z-index: 1"></video>
+      <!-- 가공품이 벨트를 타고 용접 셀로 간다: 벨트에 올리기 -> 벨트 위 -> 벨트에서 집기 -> 지그로 -->
+      <video id="v08b" class="clip" muted playsinline src="assets/footage/cnc-belt_place.mp4" data-start="27.4" data-duration="1.9" data-media-start="4.4" data-playback-rate="2" data-track-index="0" style="z-index: 1"></video>
+      <video id="v08c" class="clip" muted playsinline src="assets/footage/weld-belt_ride.mp4" data-start="29.3" data-duration="2.2" data-media-start="0.1" data-playback-rate="1.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="v08d" class="clip" muted playsinline src="assets/footage/weld-belt_pick.mp4" data-start="31.5" data-duration="1.4" data-media-start="2" data-playback-rate="1.6" data-track-index="0" style="z-index: 1"></video>
+      <video id="v08e" class="clip" muted playsinline src="assets/footage/weld-jig_place.mp4" data-start="32.9" data-duration="1.3" data-media-start="3.5" data-playback-rate="1.6" data-track-index="0" style="z-index: 1"></video>
+      <video id="v09" class="clip" muted playsinline src="assets/footage/weld-rib_pick.mp4" data-start="34.2" data-duration="1.6" data-media-start="0.4" data-playback-rate="1.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="v09b" class="clip" muted playsinline src="assets/footage/weld-rib_seat.mp4" data-start="35.8" data-duration="1.4" data-media-start="1.5" data-playback-rate="1.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="v09c" class="clip" muted playsinline src="assets/footage/weld-look.mp4" data-start="37.2" data-duration="2.2" data-media-start="0.2" data-playback-rate="1.2" data-track-index="0" style="z-index: 1"></video>
+      <!-- 가접: 첫 용접선의 두 끝(1.5배속) -->
+      <video id="v09d" class="clip" muted playsinline src="assets/footage/weld-tack_macro.mp4" data-start="39.4" data-duration="3" data-media-start="0.3" data-playback-rate="1.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="v10" class="clip" muted playsinline src="assets/footage/weld-weld_macro.mp4" data-start="42.4" data-duration="3.2" data-media-start="0.3" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v10b" class="clip" muted playsinline src="assets/footage/weld-weave_macro.mp4" data-start="45.6" data-duration="2.6" data-media-start="2" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v11" class="clip" muted playsinline src="assets/footage/weld2-weld_wide.mp4" data-start="48.2" data-duration="1.4" data-media-start="2" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <!-- 300 mm 시편: 카메라로 훑기 -> 예상한 자리(파랑)와 찾은 이음매(빨강) -> 학습한 모델로 위빙 -->
+      <video id="v11b" class="clip" muted playsinline src="assets/footage/coupon-scan.mp4" data-start="49.6" data-duration="2" data-media-start="1.5" data-playback-rate="2.7" data-track-index="0" style="z-index: 1"></video>
+      <video id="v11c" class="clip" muted playsinline src="assets/footage/coupon-lines.mp4" data-start="51.6" data-duration="2.6" data-media-start="0.3" data-playback-rate="1.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="v11d" class="clip" muted playsinline src="assets/footage/coupon-weave.mp4" data-start="54.2" data-duration="2.4" data-media-start="15.4" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v12" class="clip" muted playsinline src="assets/footage/weld-follow.mp4" data-start="56.6" data-duration="3" data-media-start="8.15" data-playback-rate="2" data-track-index="0" style="z-index: 1"></video>
+      <video id="v12b" class="clip" muted playsinline src="assets/footage/ship-bin_pick.mp4" data-start="59.6" data-duration="3" data-media-start="0.3" data-playback-rate="1.4" data-track-index="0" style="z-index: 1"></video>
+      <video id="v13" class="clip" muted playsinline src="assets/footage/ship-amr_go.mp4" data-start="62.6" data-duration="2.8" data-media-start="1.4" data-playback-rate="2" data-track-index="0" style="z-index: 1"></video>
+      <video id="v14" class="clip" muted playsinline src="assets/footage/fire-ignite.mp4" data-start="65.4" data-duration="4" data-media-start="0.2" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v15" class="clip" muted playsinline src="assets/footage/fire2-spot_run.mp4" data-start="69.4" data-duration="4.5" data-media-start="0.4" data-playback-rate="1.25" data-track-index="0" style="z-index: 1"></video>
+      <video id="v16" class="clip" muted playsinline src="assets/footage/fire3-spray_side.mp4" data-start="73.9" data-duration="2.3" data-media-start="0.3" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v16b" class="clip" muted playsinline src="assets/footage/fire4-standby.mp4" data-start="76.2" data-duration="2.2" data-media-start="1" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v17" class="clip" muted playsinline src="assets/footage/fire-spray.mp4" data-start="78.4" data-duration="3" data-media-start="3.6" data-playback-rate="1.1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v18" class="clip" muted playsinline src="assets/footage/fire-resume.mp4" data-start="81.4" data-duration="5" data-media-start="0.3" data-playback-rate="1.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="v19" class="clip" muted playsinline src="assets/footage/cnc-pick.mp4" data-start="86.4" data-duration="1.1" data-media-start="3.4" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v20" class="clip" muted playsinline src="assets/footage/cnc-door_open.mp4" data-start="87.5" data-duration="1.1" data-media-start="3.6" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v21" class="clip" muted playsinline src="assets/footage/cnc-button.mp4" data-start="88.6" data-duration="1.1" data-media-start="3.6" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v22" class="clip" muted playsinline src="assets/footage/fire3-spray_side.mp4" data-start="89.7" data-duration="1.1" data-media-start="2.5" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="v23" class="clip" muted playsinline src="assets/footage/fire-wide.mp4" data-start="90.8" data-duration="6.2" data-media-start="1.8" data-playback-rate="1" data-track-index="0" style="z-index: 1"></video>
+      <!-- 화재로 넘어가는 컷만 3프레임 눌렀다 자른다 -->
+      <div id="dip" class="clip" data-start="65.3" data-duration="0.1" data-track-index="1" style="position: absolute; inset: 0; background: #000; opacity: 0.4; z-index: 5"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="8.6" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 10"></div>
+      <div id="title" data-composition-id="title" data-composition-src="compositions/title.html" data-start="8.6" data-duration="4.8" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 10"></div>
+      <div id="process" data-composition-id="process" data-composition-src="compositions/process.html" data-start="13.4" data-duration="52" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 10"></div>
+      <div id="fire" data-composition-id="fire" data-composition-src="compositions/fire.html" data-start="65.4" data-duration="21" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 10"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="86.4" data-duration="10.6" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 10"></div>
+      <!-- 모든 소리가 지나가는 버스: 전체를 2.5 dB 올리고, 겹쳐서 튀는 최댓값은 -1.5 dB에서 누른다 -->
+      <hf-audio-group id="mix" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;up&quot;,&quot;label&quot;:&quot;전체 음량&quot;,&quot;params&quot;:{&quot;gain&quot;:2.5}},{&quot;type&quot;:&quot;limiter&quot;,&quot;id&quot;:&quot;cap&quot;,&quot;label&quot;:&quot;최댓값 누르기&quot;,&quot;params&quot;:{&quot;limit&quot;:-1.5}}]}"></hf-audio-group>
+      <audio id="a-amb" class="clip" data-audio-group="mix" src="assets/audio/ambience.wav" data-start="0" data-duration="97" data-volume="3.09" data-fade-in="0.4" data-fade-out="1.5" data-track-index="5"></audio>
+      <audio id="a-door" class="clip" data-audio-group="mix" src="assets/audio/door.wav" data-start="1.5" data-duration="3.6" data-volume="2.21" data-track-index="6"></audio>
+      <audio id="a-servo1" class="clip" data-audio-group="mix" src="assets/audio/servo.wav" data-start="4.6" data-duration="4" data-volume="1.87" data-fade-in="0.1" data-fade-out="0.2" data-track-index="3"></audio>
+      <audio id="a-riser" class="clip" data-audio-group="mix" src="assets/audio/riser.wav" data-start="5" data-duration="5.5" data-volume="1.55" data-track-index="4"></audio>
+      <audio id="a-impact1" class="clip" data-audio-group="mix" src="assets/audio/impact-bass-1.wav" data-start="10.5" data-duration="2.1" data-volume="1.77" data-track-index="3"></audio>
+      <audio id="a-servo2" class="clip" data-audio-group="mix" src="assets/audio/servo.wav" data-start="13.4" data-duration="7.9" data-volume="1.87" data-fade-in="0.1" data-fade-out="0.2" data-media-start="1" data-track-index="3"></audio>
+      <audio id="a-switch" class="clip" data-audio-group="mix" src="assets/audio/switch.wav" data-start="23.25" data-duration="0.47" data-volume="2.21" data-track-index="3"></audio>
+      <audio id="a-mill" class="clip" data-audio-group="mix" src="assets/audio/mill.wav" data-start="23.95" data-duration="3.4" data-volume="2.09" data-fade-in="0.15" data-fade-out="0.2" data-track-index="4"></audio>
+      <audio id="a-servo-belt" class="clip" data-audio-group="mix" src="assets/audio/servo.wav" data-start="27.4" data-duration="1.9" data-volume="1.87" data-fade-in="0.1" data-fade-out="0.2" data-media-start="3" data-track-index="3"></audio>
+      <audio id="a-conveyor-ride" class="clip" data-audio-group="mix" src="assets/audio/conveyor.wav" data-start="29.3" data-duration="2.2" data-volume="2.87" data-fade-in="0.2" data-fade-out="0.2" data-media-start="4" data-track-index="4"></audio>
+      <audio id="a-servo-belt2" class="clip" data-audio-group="mix" src="assets/audio/servo.wav" data-start="31.5" data-duration="2.7" data-volume="1.87" data-fade-in="0.1" data-fade-out="0.2" data-media-start="8" data-track-index="3"></audio>
+      <audio id="a-servo3" class="clip" data-audio-group="mix" src="assets/audio/servo.wav" data-start="34.2" data-duration="5.2" data-volume="1.87" data-fade-in="0.1" data-fade-out="0.2" data-media-start="5" data-track-index="3"></audio>
+      <audio id="a-tack1" class="clip" data-audio-group="mix" src="assets/audio/weld.wav" data-start="39.6" data-duration="1.09" data-volume="2.54" data-fade-in="0.03" data-fade-out="0.08" data-media-start="8" data-track-index="4"></audio>
+      <audio id="a-tack2" class="clip" data-audio-group="mix" src="assets/audio/weld.wav" data-start="41.35" data-duration="0.98" data-volume="2.54" data-fade-in="0.03" data-fade-out="0.08" data-media-start="9.5" data-track-index="4"></audio>
+      <audio id="a-weld" class="clip" data-audio-group="mix" src="assets/audio/weld.wav" data-start="42.5" data-duration="7.1" data-volume="2.54" data-fade-in="0.05" data-fade-out="0.1" data-track-index="4"></audio>
+      <audio id="a-servo-coupon" class="clip" data-audio-group="mix" src="assets/audio/servo.wav" data-start="49.6" data-duration="4.6" data-volume="1.87" data-fade-in="0.1" data-fade-out="0.2" data-media-start="6" data-track-index="3"></audio>
+      <audio id="a-weld-coupon" class="clip" data-audio-group="mix" src="assets/audio/weld.wav" data-start="54.25" data-duration="2.35" data-volume="2.54" data-fade-in="0.05" data-fade-out="0.1" data-media-start="6" data-track-index="4"></audio>
+      <audio id="a-conveyor" class="clip" data-audio-group="mix" src="assets/audio/conveyor.wav" data-start="57.1" data-duration="1.6" data-volume="2.87" data-fade-in="0.2" data-fade-out="0.2" data-track-index="3"></audio>
+      <audio id="a-clank" class="clip" data-audio-group="mix" src="assets/audio/clank.wav" data-start="58.85" data-duration="1.6" data-volume="1.99" data-track-index="4"></audio>
+      <audio id="a-servo4" class="clip" data-audio-group="mix" src="assets/audio/servo.wav" data-start="59.7" data-duration="2.3" data-volume="1.77" data-fade-in="0.1" data-fade-out="0.2" data-media-start="2" data-track-index="3"></audio>
+      <audio id="a-motor" class="clip" data-audio-group="mix" src="assets/audio/motor.wav" data-start="62.6" data-duration="2.8" data-volume="2.21" data-fade-in="0.2" data-fade-out="0.2" data-track-index="3"></audio>
+      <audio id="a-drone" class="clip" data-audio-group="mix" src="assets/audio/drone.wav" data-start="65.4" data-duration="16" data-volume="1.36" data-fade-in="0.5" data-fade-out="1.5" data-track-index="6"></audio>
+      <audio id="a-impact2" class="clip" data-audio-group="mix" src="assets/audio/impact-bass-1.wav" data-start="65.68" data-duration="2.1" data-volume="1.53" data-track-index="3"></audio>
+      <audio id="a-fire" class="clip" data-audio-group="mix" src="assets/audio/fire.wav" data-start="65.95" data-duration="15" data-volume="1.53" data-fade-in="0.2" data-fade-out="1.2" data-track-index="4"></audio>
+      <audio id="a-alarm" class="clip" data-audio-group="mix" src="assets/audio/alarm.wav" data-start="68.1" data-duration="12.7" data-volume="0.68" data-fade-in="0.3" data-fade-out="0.8" data-track-index="7"></audio>
+      <audio id="a-steps" class="clip" data-audio-group="mix" src="assets/audio/steps.wav" data-start="69.4" data-duration="4.5" data-volume="1.53" data-fade-in="0.1" data-fade-out="0.2" data-track-index="3"></audio>
+      <audio id="a-extinguisher" class="clip" data-audio-group="mix" src="assets/audio/extinguisher.wav" data-start="74.2" data-duration="6.7" data-volume="1.7" data-fade-in="0.05" data-fade-out="0.6" data-track-index="3"></audio>
+      <audio id="a-servo5" class="clip" data-audio-group="mix" src="assets/audio/servo.wav" data-start="81.4" data-duration="5" data-volume="1.87" data-fade-in="0.1" data-fade-out="0.2" data-media-start="3" data-track-index="3"></audio>
+      <audio id="a-whoosh" class="clip" data-audio-group="mix" src="assets/audio/whoosh-cinematic.wav" data-start="92.5" data-duration="3" data-volume="1.1" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

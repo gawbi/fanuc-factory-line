@@ -1,0 +1,97 @@
+<template>
+  <style>
+    @font-face { font-family: "NanumSquare"; src: url("assets/fonts/NanumSquareB.ttf"); font-weight: 700; }
+    @font-face { font-family: "NanumSquare"; src: url("assets/fonts/NanumSquareR.ttf"); font-weight: 400; }
+    #root { position: absolute; inset: 0; color: #f4f1ea; font-family: "NanumSquare", sans-serif; font-weight: 700; }
+    .block { position: absolute; left: 120px; bottom: 132px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8); white-space: nowrap; isolation: isolate; }
+    /* 글자 뒤에만 번지는 어둠. 흰 로봇 팔이나 불빛 위에서도 읽히게 한다(화면을 가로지르는 띠는 아니다). */
+    .block::before { content: ""; position: absolute; inset: -90px -200px -110px -200px; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0)); }
+    .block > div { position: relative; } /* 글자가 어둠보다 나중에 그려지게 */
+    .stamp { font-family: "League Gothic", sans-serif; font-weight: 400; font-size: 190px; line-height: 0.92; letter-spacing: 0.01em; }
+    .line { font-size: 68px; letter-spacing: -0.02em; line-height: 1.3; }
+    .sub { font-size: 40px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.5; margin-top: 10px; }
+    .big { font-size: 112px; letter-spacing: -0.03em; line-height: 1.2; }
+    .title { font-size: 150px; letter-spacing: -0.04em; line-height: 1.15; }
+    .accent { color: #ff4a26; }
+    .w, .c, .wipe { display: inline-block; }
+    .two { margin-top: 0; }
+    /* 컷마다 한 구절씩 같은 자리에서 바뀌는 자막 */
+    .swap { position: relative; width: 1300px; height: 1.2em; }
+    .swap .w { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="process" data-width="1920" data-height="1080">
+    <div id="proc-verbs" class="clip" data-start="0.1" data-duration="10.2" data-track-index="0">
+      <div class="block">
+        <div class="big swap"><span class="w v0">소재를 바이스에 올리고</span><span class="w v1">레버를 돌려 고정한 다음</span><span class="w v2">문을 닫고</span><span class="w v3">시작 버튼도 직접 누릅니다</span></div>
+      </div>
+    </div>
+    <div id="proc-wire" class="clip" data-start="10.7" data-duration="3.2" data-track-index="0">
+      <div class="block">
+        <div class="line"><span class="w">통신선</span> <span class="w">연결</span> <span class="w">없이</span> <span class="w">가공이</span> <span class="w">시작됩니다</span></div>
+      </div>
+    </div>
+    <div id="proc-belt" class="clip" data-start="14.2" data-duration="6.5" data-track-index="0">
+      <div class="block">
+        <div class="line swap"><span class="w v0">가공을 마친 소재는 벨트를 타고 용접 셀로 갑니다</span><span class="w v1">로봇이 벨트에서 집어 지그에 올리고</span></div>
+      </div>
+    </div>
+    <div id="proc-weld" class="clip" data-start="21" data-duration="15.1" data-track-index="0">
+      <div class="block">
+        <div class="line swap"><span class="w v0">그 위에 리브를 세우면</span><span class="w v1">카메라로 용접할 자리를 찾고 셔터를 닫은 뒤</span><span class="w v2">OPTi3가 먼저 네 군데를 가접해 리브를 고정하고</span><span class="w v3">곧게 한 번, 흔들며 한 번 더 용접합니다</span></div>
+      </div>
+    </div>
+    <div id="proc-coupon" class="clip" data-start="36.4" data-duration="4.5" data-track-index="0">
+      <div class="block">
+        <div class="line swap" style="width: 1420px"><span class="w v0">300 mm 시편은 먼저 카메라로 훑습니다</span><span class="w v1">파란 선이 예상한 자리, 빨간 선이 실제 이음매입니다</span></div>
+      </div>
+    </div>
+    <!-- 흰 시편 위라서 글자 뒤 어둠이 글자 길이를 넘지 않게 따로 둔다 -->
+    <div id="proc-coupon-weld" class="clip" data-start="40.9" data-duration="2.2" data-track-index="0">
+      <div class="block">
+        <div class="line"><span class="w v0">학습한 모델이 빨간 선을 따라 용접합니다</span></div>
+      </div>
+    </div>
+    <div id="proc-bin" class="clip" data-start="43.6" data-duration="5.4" data-track-index="0">
+      <div class="block">
+        <div class="line swap"><span class="w v0">통에 떨어진 부품을 카메라로 찍으면</span><span class="w v1">어디를 잡을지 GraspGenX가 골라 줍니다</span></div>
+      </div>
+    </div>
+    <div id="proc-amr" class="clip" data-start="49.4" data-duration="2.5" data-track-index="0">
+      <div class="block">
+        <div class="line"><span class="w">4</span> <span class="w">kg이</span> <span class="w">차면</span> <span class="w">운반</span> <span class="w">로봇이</span> <span class="w">출발합니다</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 단어마다 흐림에서 또렷하게. 내려앉은 뒤에는 떠날 때까지 움직이지 않는다.
+    const words = (sel, at) => tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07, ease: "power4.out" }, at);
+    const chars = (sel, at) => tl.fromTo(sel + " .c", { opacity: 0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, stagger: 0.1, ease: "power2.out" }, at);
+    const leave = (sel, at) => tl.fromTo(sel + " .block", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in", immediateRender: false }, at - 0.15);
+    // 구절은 컷마다 하나씩 같은 자리에 뜨고, 앞선 구절은 컷 직전에 사라진다.
+    [0.1, 3.1, 5.6, 8.0].forEach((at, i) => {
+      tl.fromTo("#proc-verbs .v" + i, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, at);
+      if (i > 0) tl.fromTo("#proc-verbs .v" + (i - 1), { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in", immediateRender: false }, at - 0.15);
+    });
+    leave("#proc-verbs", 10.3);
+    words("#proc-wire", 10.7); leave("#proc-wire", 13.9);
+    // 컷마다 한 구절씩 같은 자리에서 바뀐다: 벨트, 리브 세우기 -> 카메라와 셔터 -> 가접 -> 두 번의 용접 패스, 시편, 빈을 찍기 -> 파지 고르기
+    const swap = (sel, times, out) => {
+      times.forEach((at, i) => {
+        tl.fromTo(sel + " .v" + i, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, at);
+        if (i > 0) tl.fromTo(sel + " .v" + (i - 1), { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in", immediateRender: false }, at - 0.15);
+      });
+      leave(sel, out);
+    };
+    // 벨트 구간(컷은 14.0, 15.9, 18.1, 19.5, 20.8): 벨트에 올려 타고 감 -> 집어서 지그로
+    swap("#proc-belt", [14.2, 18.2], 20.7);
+    // 용접(컷은 20.8, 22.4, 23.8, 26.0, 29.0, 36.2): 리브 -> 카메라와 셔터 -> 가접 -> 두 번의 패스
+    swap("#proc-weld", [21.0, 23.9, 26.1, 29.1], 36.1);
+    // 시편 세 컷: 훑기 -> 두 선 -> 위빙 (컷은 36.2, 38.2, 40.8, 43.2)
+    swap("#proc-coupon", [36.4, 38.3], 40.9);
+    swap("#proc-coupon-weld", [40.9], 43.1);
+    swap("#proc-bin", [43.6, 46.4], 48.9);
+    words("#proc-amr", 49.4); leave("#proc-amr", 51.9);
+    window.__timelines["process"] = tl;
+  </script>
+</template>

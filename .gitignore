@@ -1,0 +1,5 @@
+assets/
+assets_parallel/
+logs/
+__pycache__/
+*.mp4
